@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Index — Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desk">
+    <header class="toolbar">
+      <div class="toolbar__brand">
+        <span class="toolbar__stamp">№</span>
+        <div>
+          <h1>Field Index</h1>
+          <p class="toolbar__tagline">A catalog for things worth remembering</p>
+        </div>
+      </div>
+
+      <div class="toolbar__actions">
+        <label for="searchInput" class="sr-only">Search notes</label>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by title or content…" autocomplete="off" />
+        </div>
+        <button type="button" id="newNoteBtn" class="btn btn--primary">
+          <span aria-hidden="true">+</span> New entry
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Editor card: used for both creating and editing a note -->
+      <section class="editor-card" id="editorCard" hidden aria-live="polite">
+        <div class="editor-card__perforation" aria-hidden="true"></div>
+        <form id="noteForm" novalidate>
+          <input type="hidden" id="noteId" />
+
+          <div class="field">
+            <label for="titleInput">Title</label>
+            <input
+              type="text"
+              id="titleInput"
+              name="title"
+              maxlength="80"
+              placeholder="Give this entry a title…"
+              aria-describedby="titleError"
+            />
+            <p class="field__error" id="titleError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="contentInput">Content</label>
+            <textarea
+              id="contentInput"
+              name="content"
+              rows="5"
+              maxlength="2000"
+              placeholder="Write your note here…"
+              aria-describedby="contentError contentCount"
+            ></textarea>
+            <div class="field__meta">
+              <p class="field__error" id="contentError" role="alert"></p>
+              <p class="field__count" id="contentCount">0 / 2000</p>
+            </div>
+          </div>
+
+          <div class="editor-card__actions">
+            <button type="button" id="cancelBtn" class="btn btn--ghost">Cancel</button>
+            <button type="submit" id="saveBtn" class="btn btn--primary">Save entry</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Empty states -->
+      <section class="empty-state" id="emptyStateNoNotes" hidden>
+        <div class="empty-state__stamp" aria-hidden="true">№</div>
+        <h2>Your index is empty</h2>
+        <p>Start your first entry — it'll be catalogued right here and saved to this browser.</p>
+      </section>
+
+      <section class="empty-state" id="emptyStateNoResults" hidden>
+        <div class="empty-state__stamp" aria-hidden="true">?</div>
+        <h2>No entries match</h2>
+        <p>Try a different search term, or clear the search to see every entry.</p>
+      </section>
+
+      <p class="note-grid__count" id="noteCount" aria-live="polite"></p>
+      <div class="note-grid" id="noteGrid"></div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Stored locally in this browser via <code>localStorage</code> — nothing leaves your device.</p>
+    </footer>
+  </div>
+
+  <!-- Note card template -->
+  <template id="noteCardTemplate">
+    <article class="note-card">
+      <div class="note-card__perforation" aria-hidden="true"></div>
+      <div class="note-card__stamp"></div>
+      <h3 class="note-card__title"></h3>
+      <p class="note-card__content"></p>
+      <div class="note-card__footer">
+        <time class="note-card__time"></time>
+        <div class="note-card__buttons">
+          <button type="button" class="icon-btn note-card__edit" aria-label="Edit entry">Edit</button>
+          <button type="button" class="icon-btn icon-btn--danger note-card__delete" aria-label="Delete entry">Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
